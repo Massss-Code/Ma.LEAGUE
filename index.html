@@ -200,13 +200,13 @@
     display: inline-block; font-size: 10px; font-weight: 900; padding: 1px 6px;
     border-radius: 10px; margin-left: 5px; vertical-align: middle;
   }
-  /* -500超え：これは出禁 */
+  /* -500超え：まだ？ */
   .ban-severe {
     background: linear-gradient(90deg, #b91c1c, #7f1d1d);
     color: #fecaca; border: 1px solid #f87171;
     box-shadow: 0 0 8px rgba(248, 113, 113, 0.45);
   }
-  /* -1000超え：もう出禁 */
+  /* -1000超え：はよしろ */
   .ban-extreme {
     background: linear-gradient(90deg, #18181b, #7f1d1d, #18181b);
     color: #fde047; border: 1px solid #fbbf24;
@@ -675,7 +675,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">👑 丸山リーグ 全体累計ランキング</div>
-            <div class="card-sub">-500超: 🚫これは出禁 ／ -1000超: 💀もう出禁</div>
+            <div class="card-sub">-500超: 🚫まだ？ ／ -1000超: 💀はよしろ</div>
           </div>
           <span id="league-days-badge" class="btn-small">0日分</span>
         </div>
@@ -909,19 +909,19 @@
     return 'pt-zero';
   }
 
-  // 出禁バッジ判定（-500超で「これは出禁」、-1000超で「もう出禁」）
+  // 出禁バッジ判定（-500超で「まだ？」、-1000超で「はよしろ」）
   function getBanBadgeInfo(totalPt, hasData) {
     if (!hasData) return { html: '', text: '' };
     if (totalPt < -1000) {
       return {
-        html: '<span class="ban-badge ban-extreme">💀もう出禁</span>',
-        text: ' 💀【もう出禁】'
+        html: '<span class="ban-badge ban-extreme">💀はよしろ</span>',
+        text: ' 💀【はよしろ】'
       };
     }
     if (totalPt < -500) {
       return {
-        html: '<span class="ban-badge ban-severe">🚫これは出禁</span>',
-        text: ' 🚫【これは出禁】'
+        html: '<span class="ban-badge ban-severe">🚫まだ？</span>',
+        text: ' 🚫【まだ？】'
       };
     }
     return { html: '', text: '' };
