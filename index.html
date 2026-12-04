@@ -22,7 +22,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
     background-color: #061f17;
     color: #f8fafc;
-    padding-bottom: 50px;
+    padding-bottom: 56px;
     line-height: 1.4;
   }
 
@@ -54,7 +54,7 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
 
-  /* ページ切替ナビ（①本日の対局 / ②全体累計・日別追加） */
+  /* ページ切替ナビ */
   .main-nav {
     display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
     background: #03120d; padding: 5px; border-radius: 12px;
@@ -70,6 +70,13 @@
     color: #03120d;
     box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
   }
+
+  /* URL共有受信バナー */
+  .url-import-banner {
+    background: #0c4a6e; border: 2px solid #38bdf8; border-radius: 12px;
+    padding: 12px; margin-bottom: 12px; font-size: 12px;
+  }
+  .url-import-title { font-weight: 900; color: #bae6fd; margin-bottom: 4px; font-size: 13px; }
 
   /* 4麻/3麻切替＆ルールバー */
   .top-bar {
@@ -106,11 +113,13 @@
 
   .btn-small {
     background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
-    padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
   }
+  .btn-small:active { transform: scale(0.97); }
   .btn-small.edit { background: #0c4a6e; color: #7dd3fc; border-color: #0284c7; }
   .btn-small.danger { background: #4c0519; color: #fda4af; border-color: #881337; }
   .btn-small.gold { background: #451a03; color: #fcd34d; border-color: #d97706; }
+  .btn-small.purple { background: #3b0764; color: #e9d5ff; border-color: #9333ea; }
 
   /* 各順位の入力行 */
   .rows-wrap { display: flex; flex-direction: column; gap: 8px; }
@@ -156,7 +165,7 @@
   .res-pt { font-family: monospace; font-size: 15px; font-weight: 900; line-height: 1.1; }
   .res-sub { font-family: monospace; font-size: 10px; color: #94a3b8; margin-top: 2px; }
 
-  /* 役満バッジボタン（各行の下段） */
+  /* 役満バッジボタン */
   .rank-row-bottom {
     display: flex; align-items: center; justify-content: space-between;
     padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.08);
@@ -188,11 +197,20 @@
     vertical-align: middle;
   }
   .ban-badge {
-    display: inline-block; background: linear-gradient(90deg, #991b1b, #450a0a);
-    color: #fecaca; font-size: 10px; font-weight: 900; padding: 1px 6px;
-    border-radius: 10px; border: 1px solid #f87171; margin-left: 5px;
-    vertical-align: middle;
+    display: inline-block; font-size: 10px; font-weight: 900; padding: 1px 6px;
+    border-radius: 10px; margin-left: 5px; vertical-align: middle;
+  }
+  /* -500超え：これは出禁 */
+  .ban-severe {
+    background: linear-gradient(90deg, #b91c1c, #7f1d1d);
+    color: #fecaca; border: 1px solid #f87171;
     box-shadow: 0 0 8px rgba(248, 113, 113, 0.45);
+  }
+  /* -1000超え：もう出禁 */
+  .ban-extreme {
+    background: linear-gradient(90deg, #18181b, #7f1d1d, #18181b);
+    color: #fde047; border: 1px solid #fbbf24;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
   }
 
   .pt-plus { color: #34d399; }
@@ -220,11 +238,16 @@
     font-size: 14px; font-weight: 900; cursor: pointer;
     box-shadow: 0 4px 10px rgba(245,158,11,0.3);
   }
+  .btn-main:active { transform: scale(0.98); }
   .btn-main.update-mode {
     background: linear-gradient(90deg, #38bdf8, #0284c7); color: #041811;
   }
   .btn-main.green-mode {
     background: linear-gradient(90deg, #10b981, #059669); color: #03120d;
+  }
+  .btn-main.purple-mode {
+    background: linear-gradient(90deg, #a855f7, #7e22ce); color: #fff;
+    box-shadow: 0 4px 10px rgba(168,85,247,0.3);
   }
   .btn-main:disabled {
     background: #1e293b; color: #64748b; box-shadow: none; cursor: not-allowed; border: 1px solid #334155;
@@ -284,14 +307,63 @@
     padding: 7px 8px; color: #fff; font-size: 12px; font-weight: 700;
   }
 
-  /* LINE共有ボタン */
+  /* LINE共有・取り込みUI */
   .btn-line {
     background: #06c755; color: #fff; border: none; border-radius: 10px;
     padding: 10px 8px; font-size: 12px; font-weight: 900; cursor: pointer; text-align: center;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   }
-  .backup-input {
+  .btn-line:active { opacity: 0.9; transform: scale(0.98); }
+  .backup-textarea {
     width: 100%; background: #041811; border: 1px solid #16654b; color: #e2e8f0;
-    border-radius: 7px; padding: 7px; font-size: 11px; font-family: monospace; margin-top: 5px;
+    border-radius: 8px; padding: 8px; font-size: 12px; font-family: monospace;
+    margin-top: 6px; resize: vertical; min-height: 68px;
+  }
+  .sync-box-sub {
+    background: rgba(0,0,0,0.3); border: 1px solid #134e3a; border-radius: 10px;
+    padding: 10px; margin-bottom: 10px;
+  }
+  .sync-step-label {
+    font-size: 11px; font-weight: 900; color: #e9d5ff; margin-bottom: 6px; display: block;
+  }
+
+  /* 共有専用モーダル（PWA/スマホアプリでも確実にコピー＆LINE送信可能） */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+  }
+  .modal-card {
+    width: 100%; max-width: 410px;
+    background: #0b2d21; border: 2px solid #10b981; border-radius: 16px;
+    padding: 16px 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+  }
+  .modal-title { font-size: 15px; font-weight: 900; color: #34d399; }
+  .modal-close {
+    background: #1e293b; color: #cbd5e1; border: 1px solid #475569;
+    border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .modal-desc { font-size: 11px; color: #cbd5e1; margin-bottom: 8px; line-height: 1.5; }
+  .modal-textarea {
+    width: 100%; min-height: 110px; background: #03120d; color: #f8fafc;
+    border: 1px solid #10b981; border-radius: 10px; padding: 10px;
+    font-size: 12px; font-family: monospace; line-height: 1.5;
+  }
+  .modal-actions {
+    display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
+  }
+  .modal-actions-row {
+    display: flex; gap: 8px;
+  }
+  .modal-feedback {
+    margin-top: 8px; padding: 7px; border-radius: 8px;
+    background: #064e3b; border: 1px solid #10b981; color: #a7f3d0;
+    font-size: 12px; font-weight: 800; text-align: center;
   }
 
   .hidden { display: none !important; }
@@ -306,7 +378,7 @@
         <div class="logo-badge">丸</div>
         <span>丸山リーグ点数計算</span>
       </div>
-      <span style="font-size:11px;color:#6ee7b7;font-weight:700;">端末ローカル保存</span>
+      <span style="font-size:11px;color:#6ee7b7;font-weight:700;">アプリ共有対応</span>
     </div>
   </header>
 
@@ -318,9 +390,20 @@
         🀄 ① 本日の対局計算
       </button>
       <button type="button" id="nav-btn-league" class="nav-page-btn" onclick="switchMainPage('league')">
-        🏆 ② 全体累計・日別追加
+        🏆 ② 全体累計・共有
       </button>
     </nav>
+
+    <!-- URLパラメータ等で共有データを受信した場合のバナー -->
+    <div id="url-import-banner" class="url-import-banner hidden">
+      <div class="url-import-title">📩 共有データを受信しました</div>
+      <div id="url-import-desc" style="color:#e0f2fe; margin-bottom:8px;"></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn-main green-mode" style="padding:8px; font-size:12px;" onclick="applyPendingUrlImport()">📥 この画面に取り込む</button>
+        <button type="button" class="btn-small gold" onclick="copyPendingUrlImportCode()">📋 ホーム画面アプリ用にコピー</button>
+        <button type="button" class="btn-small" onclick="dismissPendingUrlImport()">閉じる</button>
+      </div>
+    </div>
 
     <!-- ========================================== -->
     <!-- ページ1：本日の対局計算（半荘ごとの入力） -->
@@ -525,7 +608,7 @@
         <div class="card-header">
           <div>
             <div class="card-title green">📊 本日の成績・履歴 (<span id="history-count-badge">0件</span>)</div>
-            <div class="card-sub">本日の対局が終わったら下のボタンで「全体累計」へ追加できます</div>
+            <div class="card-sub">本日の対局が終わったら下のボタンで「全体累計」へ追加・LINE共有できます</div>
           </div>
           <button type="button" id="clear-all-history-btn" class="btn-small danger hidden" onclick="toggleConfirmClearAll(true)">全削除</button>
         </div>
@@ -568,32 +651,31 @@
         <!-- (C) 対局履歴カード -->
         <div id="view-list" class="hist-list hidden"></div>
 
-        <!-- 本日の合計を全体累計へワンタップ追加するボタン -->
+        <!-- 本日の合計を全体累計へ追加・他端末へ送信 -->
         <div style="margin-top:12px; padding-top:10px; border-top:1px solid #134e3a;">
           <button type="button" class="btn-main green-mode" style="margin-top:0;" onclick="pushTodayToLeague()">
             📥 本日の合計成績を「② 全体累計」へ追加する
           </button>
           <div style="display:flex; gap:6px; margin-top:8px;">
-            <button type="button" class="btn-line" style="flex:1;" onclick="shareToLine('today')">📤 本日の結果をLINE共有</button>
-            <button type="button" class="btn-small gold" style="flex:1;" onclick="shareTodayToLine()">📤 合算データをLINEで送る</button>
+            <button type="button" class="btn-line" style="flex:1;" onclick="openShareTodayResult()">💬 本日の結果をLINE送信</button>
+            <button type="button" class="btn-small gold" style="flex:1;" onclick="openShareTodayMergeCode()">📤 合算コードをLINE送信</button>
           </div>
-          <div id="today-share-feedback-msg" class="feedback hidden"></div>
         </div>
       </section>
 
     </div>
 
     <!-- ========================================== -->
-    <!-- ページ2：全体累計・日別追加（複数人データの合算・蓄積） -->
+    <!-- ページ2：全体累計・日別追加・アプリ間共有 -->
     <!-- ========================================== -->
     <div id="page-league" class="hidden">
 
-      <!-- 全体累計ランキング＆役満カウント＆出禁バッジ -->
+      <!-- 全体累計ランキング＆役満カウント＆2段階出禁バッジ -->
       <section class="card">
         <div class="card-header">
           <div>
             <div class="card-title">👑 丸山リーグ 全体累計ランキング</div>
-            <div class="card-sub">全日程の総合計（累計 -200pt以下 で 🚫出禁 バッジ付与）</div>
+            <div class="card-sub">-500超: 🚫これは出禁 ／ -1000超: 💀もう出禁</div>
           </div>
           <span id="league-days-badge" class="btn-small">0日分</span>
         </div>
@@ -612,11 +694,56 @@
           </table>
         </div>
 
-        <div style="display:flex; gap:8px; margin-top:10px;">
-          <button type="button" class="btn-line" style="flex:1;" onclick="shareToLine('league')">
-            🏆 全体累計ランキングをLINEへ共有・コピー
+        <div style="display:flex; gap:6px; margin-top:10px;">
+          <button type="button" class="btn-line" style="flex:1;" onclick="openShareLeagueRanking()">
+            💬 ランキングをLINE送信
+          </button>
+          <button type="button" class="btn-small purple" style="flex:1;" onclick="openShareFullSyncCode()">
+            🔄 全体データを仲間に送る
           </button>
         </div>
+      </section>
+
+      <!-- アプリ間でデータを受け取る・合算するカード -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title purple">📲 アプリ間でデータ共有（送る・受け取る）</div>
+            <div class="card-sub">LINEで届いたメッセージを丸ごとコピーして下に貼るだけでOK（コード部分を自動読み取りします）</div>
+          </div>
+        </div>
+
+        <!-- 受け取る -->
+        <div class="sync-box-sub">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="sync-step-label" style="margin-bottom:0;">📥 LINEで受け取ったデータを取り込む</span>
+            <button type="button" class="btn-small edit" onclick="pasteFromClipboard()">📋 自動貼付</button>
+          </div>
+          <textarea id="merge-code-input" class="backup-textarea" placeholder="ここにLINEのメッセージ（M1|... または M2|... を含む文章）を貼り付けてください"></textarea>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button type="button" class="btn-main green-mode" style="margin-top:0; padding:10px 6px; font-size:12px;" onclick="importCode('merge')">
+              ＋ 未登録分を追加・合算
+            </button>
+            <button type="button" class="btn-small purple" style="padding:10px 8px;" onclick="importCode('replace')">
+              🔄 全体を上書き同期
+            </button>
+          </div>
+          <div style="font-size:10px; color:#94a3b8; margin-top:5px;">
+            ※「＋ 未登録分を追加・合算」は今のデータを消さずに重複チェックして追加します。「🔄 全体を上書き同期」は相手から送られた最新一覧に丸ごと揃えます。
+          </div>
+        </div>
+
+        <!-- 送る -->
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-small gold" style="flex:1; padding:9px 6px;" onclick="openShareTodayMergeCode()">
+            📤 本日分だけ送る(M1)
+          </button>
+          <button type="button" class="btn-small purple" style="flex:1; padding:9px 6px;" onclick="openShareFullSyncCode()">
+            📤 全体累計を送る(M2)
+          </button>
+        </div>
+
+        <div id="sync-feedback-msg" class="feedback hidden"></div>
       </section>
 
       <!-- その日の合計を手動で追加するカード（±ボタン付き） -->
@@ -629,7 +756,7 @@
         <div class="card-header">
           <div>
             <div id="daily-form-title" class="card-title green">➕ その日の合計を手動で追加</div>
-            <div class="card-sub">他の人が計算した「その日の合計pt・戦数・役満数」を入力（±ボタンでマイナス切替可）</div>
+            <div class="card-sub">他の人が計算した「その日の合計pt・戦数・役満数」を直接入力（±ボタンでマイナス切替可）</div>
           </div>
           <button type="button" class="btn-small" onclick="clearDailyForm()">クリア</button>
         </div>
@@ -657,33 +784,6 @@
         <div id="daily-feedback-msg" class="feedback hidden"></div>
       </section>
 
-      <!-- LINEで安全に共有（暗号化）／他端末データの合算・復元 -->
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title purple">📲 LINE共有・他端末データの合算／バックアップ</div>
-            <div class="card-sub">LINEで送られたリンクを開くだけで、データが自動で反映されます</div>
-          </div>
-        </div>
-
-        <div style="font-size:11px; color:#94a3b8; font-weight:800; margin:2px 0 4px;">📤 送る</div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn-line" style="flex:1; min-width:150px;" onclick="shareTodayToLine()">📤 本日の合算データをLINEで送る</button>
-          <button type="button" class="btn-small gold" style="flex:1; min-width:150px;" onclick="shareFullBackupToLine()">🗂 全データをLINEで送る（引き継ぎ）</button>
-        </div>
-
-        <div style="font-size:11px; color:#94a3b8; font-weight:800; margin:12px 0 4px;">📥 受け取る（リンクを開けば自動で読み込み。手動の場合はここに貼り付け）</div>
-        <input type="text" id="merge-code-input" class="backup-input" placeholder="リンク／共有コード（MZ2.…）／旧コードをここに貼り付け">
-        <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-main green-mode" style="margin-top:0; padding:9px; font-size:12px; flex:2; min-width:160px;" onclick="importMergeOrBackupCode()">
-            📥 読み込んで合算・復元する
-          </button>
-          <button type="button" class="btn-small" style="flex:1;" onclick="document.getElementById('share-file-input').click()">📎 ファイル</button>
-          <input type="file" id="share-file-input" accept=".txt,.mzk,text/plain" class="hidden" onchange="importFromFile(this)">
-        </div>
-        <div id="share-feedback-msg" class="feedback hidden"></div>
-      </section>
-
       <!-- 日別の蓄積履歴一覧（編集・削除可能） -->
       <section class="card">
         <div class="card-header">
@@ -694,6 +794,32 @@
 
     </div>
 
+  </div>
+
+  <!-- 共有専用モーダル（ホーム画面追加アプリでも確実にLINE送信・コピー可能） -->
+  <div id="share-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeShareModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="share-modal-title" class="modal-title">📤 LINE共有・コピー</div>
+        <button type="button" class="modal-close" onclick="closeShareModal()">閉じる</button>
+      </div>
+      <div id="share-modal-desc" class="modal-desc"></div>
+      <textarea id="share-modal-text" class="modal-textarea" readonly onclick="selectModalTextarea()"></textarea>
+      <div class="modal-actions">
+        <a id="share-modal-line-link" href="#" class="btn-line" style="padding:12px; font-size:14px;">
+          💬 LINEアプリを開いて送る
+        </a>
+        <div class="modal-actions-row">
+          <button type="button" class="btn-main green-mode" style="padding:10px; font-size:13px;" onclick="copyModalText()">
+            📋 コピーする
+          </button>
+          <button type="button" id="share-modal-native-btn" class="btn-small edit hidden" style="padding:10px 12px; font-size:12px;" onclick="nativeShareModalText()">
+            📤 その他共有
+          </button>
+        </div>
+      </div>
+      <div id="share-modal-feedback" class="modal-feedback hidden"></div>
+    </div>
   </div>
 
 <script>
@@ -735,6 +861,8 @@
 
   let editingRecordId = null;
   let editingSessionId = null;
+  let pendingUrlCode = null;
+  let currentModalText = '';
 
   function roundToOneDecimal(val) {
     return Math.round(val * 10) / 10;
@@ -779,6 +907,24 @@
     if (pt > 0) return 'pt-plus';
     if (pt < 0) return 'pt-minus';
     return 'pt-zero';
+  }
+
+  // 出禁バッジ判定（-500超で「これは出禁」、-1000超で「もう出禁」）
+  function getBanBadgeInfo(totalPt, hasData) {
+    if (!hasData) return { html: '', text: '' };
+    if (totalPt < -1000) {
+      return {
+        html: '<span class="ban-badge ban-extreme">💀もう出禁</span>',
+        text: ' 💀【もう出禁】'
+      };
+    }
+    if (totalPt < -500) {
+      return {
+        html: '<span class="ban-badge ban-severe">🚫これは出禁</span>',
+        text: ' 🚫【これは出禁】'
+      };
+    }
+    return { html: '', text: '' };
   }
 
   function switchMainPage(page) {
@@ -1010,18 +1156,25 @@
     return `${y}-${m}-${d}`;
   }
 
-  function showFeedback(msg, isError) {
-    const el = document.getElementById('save-feedback-msg');
+  function showBoxFeedback(elId, msg, isError) {
+    const el = document.getElementById(elId);
+    if (!el) return;
     el.textContent = msg;
     el.className = 'feedback ' + (isError ? 'banner-err' : 'banner-ok');
-    setTimeout(() => el.classList.add('hidden'), 3500);
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.add('hidden'), 4000);
+  }
+
+  function showFeedback(msg, isError) {
+    showBoxFeedback('save-feedback-msg', msg, isError);
   }
 
   function showDailyFeedback(msg, isError) {
-    const el = document.getElementById('daily-feedback-msg');
-    el.textContent = msg;
-    el.className = 'feedback ' + (isError ? 'banner-err' : 'banner-ok');
-    setTimeout(() => el.classList.add('hidden'), 3500);
+    showBoxFeedback('daily-feedback-msg', msg, isError);
+  }
+
+  function showSyncFeedback(msg, isError) {
+    showBoxFeedback('sync-feedback-msg', msg, isError);
   }
 
   function saveTableHistory() {
@@ -1372,14 +1525,14 @@
     const newSession = {
       id: Date.now(),
       date: getTodayDateString(),
-      memo: `本日入力分 (${historyRecords.length}半荘)`,
+      memo: `本日入力分(${historyRecords.length}半荘)`,
       members: members
     };
 
     leagueSessions.unshift(newSession);
     persistAll();
     switchMainPage('league');
-    showDailyFeedback('✅ 本日の合計成績を全体累計へ追加しました！', false);
+    showSyncFeedback('✅ 本日の合計成績を全体累計へ追加しました！', false);
   }
 
   function saveDailySessionManual() {
@@ -1533,12 +1686,10 @@
       const ykHtml = st.yakuman > 0
         ? `<span class="yk-badge">🀄役満×${st.yakuman}</span>`
         : '<span class="pt-none">0回</span>';
-      const banHtml = (hasData && st.totalPt <= -200)
-        ? `<span class="ban-badge">🚫出禁</span>`
-        : '';
+      const banInfo = getBanBadgeInfo(st.totalPt, hasData);
       return `
         <tr>
-          <td style="font-weight:900;color:#fff;">${medal} ${st.name}${banHtml}</td>
+          <td style="font-weight:900;color:#fff;">${medal} ${st.name}${banInfo.html}</td>
           <td class="${cls}" style="font-family:monospace;font-weight:900;font-size:15px;">${ptText}</td>
           <td>${ykHtml}</td>
           <td>${st.games}戦</td>
@@ -1582,384 +1733,447 @@
   }
 
   // ==================================================
-  // LINE共有コード（圧縮のみ・パスワード不要）／ 旧コード互換
-  //   形式: "MZ2." + base64url( flag(1) | データ )  ※flag=1:圧縮あり
-  //   旧暗号化形式 "MZ1." はパスワードを尋ねて読み込めます
+  // アプリ（PWA）対応の確実なデータ共有＆コード生成・解析
   // ==================================================
-  const SHARE_PBKDF2_ITER = 150000;
 
-  function showShareFeedback(msg, isError) {
-    ['share-feedback-msg', 'today-share-feedback-msg'].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = msg;
-      el.className = 'feedback ' + (isError ? 'banner-err' : 'banner-ok');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 8000);
+  function encodeMembersShort(membersObj) {
+    const parts = [];
+    PLAYERS.forEach((name, idx) => {
+      const m = membersObj[name];
+      if (m && (m.games > 0 || m.pt !== 0 || (m.yakuman || 0) > 0)) {
+        const pt = roundToOneDecimal(Number(m.pt) || 0);
+        const ptStr = Number.isInteger(pt) ? String(pt) : pt.toFixed(1);
+        const gm = parseInt(m.games, 10) || 0;
+        const yk = parseInt(m.yakuman, 10) || 0;
+        parts.push(yk > 0 ? `${idx}:${ptStr}:${gm}:${yk}` : `${idx}:${ptStr}:${gm}`);
+      }
     });
+    // PLAYERS以外の名前があれば末尾にそのまま格納
+    Object.keys(membersObj).forEach(name => {
+      if (PLAYERS.indexOf(name) === -1) {
+        const m = membersObj[name];
+        const pt = roundToOneDecimal(Number(m.pt) || 0);
+        const ptStr = Number.isInteger(pt) ? String(pt) : pt.toFixed(1);
+        const gm = parseInt(m.games, 10) || 0;
+        const yk = parseInt(m.yakuman, 10) || 0;
+        const safeName = encodeURIComponent(name);
+        parts.push(yk > 0 ? `${safeName}:${ptStr}:${gm}:${yk}` : `${safeName}:${ptStr}:${gm}`);
+      }
+    });
+    return parts.join(',');
   }
 
-  function b64uEncode(bytes) {
-    let s = '';
-    for (let i = 0; i < bytes.length; i += 0x8000) {
-      s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-    }
-    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-  function b64uDecode(str) {
-    str = str.replace(/-/g, '+').replace(/_/g, '/');
-    while (str.length % 4) str += '=';
-    const bin = atob(str);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  async function streamToBytes(stream) {
-    return new Uint8Array(await new Response(stream).arrayBuffer());
-  }
-  async function compressBytes(bytes) {
-    if (typeof CompressionStream === 'undefined') return { flag: 0, data: bytes };
-    try {
-      const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
-      return { flag: 1, data: await streamToBytes(s) };
-    } catch (e) { return { flag: 0, data: bytes }; }
-  }
-  async function decompressBytes(bytes) {
-    const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-    return streamToBytes(s);
-  }
-  async function deriveShareKey(pw, salt) {
-    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: salt, iterations: SHARE_PBKDF2_ITER, hash: 'SHA-256' },
-      km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
-    );
-  }
-  async function encodePayload(obj) {
-    const raw = new TextEncoder().encode(JSON.stringify(obj));
-    const { flag, data } = await compressBytes(raw);
-    const out = new Uint8Array(1 + data.length);
-    out[0] = flag; out.set(data, 1);
-    return 'MZ2.' + b64uEncode(out);
-  }
-  async function decodePayload(code) {
-    const buf = b64uDecode(code.slice(4));
-    if (buf.length < 2) throw new Error('BAD_FORMAT');
-    let data = buf.slice(1);
-    if (buf[0] === 1) data = await decompressBytes(data);
-    return JSON.parse(new TextDecoder().decode(data));
-  }
-  async function decryptPayload(code, pw) {
-    if (!window.crypto || !crypto.subtle) throw new Error('NO_CRYPTO');
-    const buf = b64uDecode(code.slice(4));
-    if (buf.length < 30) throw new Error('BAD_FORMAT');
-    const flag = buf[0], salt = buf.slice(1, 17), iv = buf.slice(17, 29), ct = buf.slice(29);
-    const key = await deriveShareKey(pw, salt);
-    let plain;
-    try {
-      plain = new Uint8Array(await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv: iv, additionalData: new Uint8Array([flag]) }, key, ct));
-    } catch (e) { throw new Error('WRONG_PW'); }
-    if (flag === 1) plain = await decompressBytes(plain);
-    return JSON.parse(new TextDecoder().decode(plain));
-  }
-
-  function codeErrorMessage(e) {
-    if (e && e.message === 'WRONG_PW') return '⚠️ パスワードが違うか、データが壊れています';
-    return '⚠️ コードの読み込みに失敗しました（リンクが途中で切れていないか確認してください）';
-  }
-
-  // ---- LINEへ送信 ----
-  async function sendToLine(text) {
-    if (navigator.share) {
-      try { await navigator.share({ text: text }); return; }
-      catch (e) { if (e && e.name === 'AbortError') return; }
-    }
-    // 共有シートが使えない場合：コピー＋LINE共有URLへ移動（ポップアップ扱いにならない）
-    try { if (navigator.clipboard) await navigator.clipboard.writeText(text); } catch (e) {}
-    showShareFeedback('📋 コピーしました。LINEが開かない場合はトークに貼り付けてください', false);
-    location.href = 'https://line.me/R/share?text=' + encodeURIComponent(text);
-  }
-  function buildShareUrl(code) {
-    if (/^https?:$/.test(location.protocol)) return location.origin + location.pathname + '#mz=' + code;
-    return null;
-  }
-  function newShareId() {
-    return Array.from(crypto.getRandomValues(new Uint8Array(6))).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  // ---- 本日分をLINE共有 ----
-  async function shareTodayToLine() {
-    if (historyRecords.length === 0) {
-      showShareFeedback('⚠️ 本日の履歴が0件のため共有できません。先に対局を記録してください。', true);
-      return;
-    }
-    const statsMap = getTodayAggregatedStats();
+  function decodeMembersShort(memberStr) {
     const members = {};
+    if (!memberStr) return members;
+    memberStr.split(',').forEach(entry => {
+      if (!entry) return;
+      const cols = entry.split(':');
+      if (cols.length < 3) return;
+      const rawKey = cols[0];
+      const idx = /^\d+$/.test(rawKey) ? parseInt(rawKey, 10) : -1;
+      const name = (idx >= 0 && PLAYERS[idx]) ? PLAYERS[idx] : decodeURIComponent(rawKey);
+      const pt = roundToOneDecimal(parseFloat(cols[1]) || 0);
+      const games = parseInt(cols[2], 10) || 0;
+      const yakuman = cols[3] ? (parseInt(cols[3], 10) || 0) : 0;
+      members[name] = { pt, games, yakuman };
+    });
+    return members;
+  }
+
+  function buildTodayMergeCode() {
+    const statsMap = getTodayAggregatedStats();
+    const yymmdd = getTodayDateString().replace(/-/g, '').slice(2);
+    const membersObj = {};
     PLAYERS.forEach(name => {
       const st = statsMap[name];
       if (st && (st.games > 0 || st.totalPt !== 0 || st.yakuman > 0)) {
-        members[name] = { pt: roundToOneDecimal(st.totalPt), games: st.games, yakuman: st.yakuman || 0 };
+        membersObj[name] = { pt: st.totalPt, games: st.games, yakuman: st.yakuman };
       }
     });
-    const date = getTodayDateString();
-    const payload = {
-      type: 'MARUYAMA_DAILY_MERGE', sid: newShareId(), date: date,
-      memo: `他端末からの合算 (${historyRecords.length}半荘)`, members: members
+    return `M1|${yymmdd}|${historyRecords.length}|${encodeMembersShort(membersObj)}`;
+  }
+
+  function buildFullSyncCode() {
+    // M2|YYMMDD~memo~members;YYMMDD~memo~members...
+    const encodedSessions = leagueSessions.map(sess => {
+      const yymmdd = (sess.date || getTodayDateString()).replace(/-/g, '').slice(2);
+      const memoClean = (sess.memo || '').replace(/[|;~]/g, '');
+      const memoEnc = memoClean ? encodeURIComponent(memoClean) : '';
+      const memStr = encodeMembersShort(sess.members || {});
+      return `${yymmdd}~${memoEnc}~${memStr}`;
+    }).join(';');
+    return `M2|${encodedSessions}`;
+  }
+
+  function sessionSignature(sess) {
+    const mem = encodeMembersShort(sess.members || {});
+    return `${sess.date || ''}|${mem}`;
+  }
+
+  // --- 共有モーダル操作 ---
+  function openShareModal(title, desc, text) {
+    currentModalText = text;
+    document.getElementById('share-modal-title').textContent = title;
+    document.getElementById('share-modal-desc').textContent = desc;
+    const ta = document.getElementById('share-modal-text');
+    ta.value = text;
+
+    // LINEアプリを直接起動して送信する公式共有リンク（ホーム画面アプリでも確実に動作）
+    const lineLink = document.getElementById('share-modal-line-link');
+    lineLink.href = 'https://line.me/R/share?text=' + encodeURIComponent(text);
+
+    // Web Share API対応端末のみ補助ボタンを表示
+    const nativeBtn = document.getElementById('share-modal-native-btn');
+    if (navigator.share) nativeBtn.classList.remove('hidden');
+    else nativeBtn.classList.add('hidden');
+
+    document.getElementById('share-modal-feedback').classList.add('hidden');
+    document.getElementById('share-modal').classList.remove('hidden');
+  }
+
+  function closeShareModal() {
+    document.getElementById('share-modal').classList.add('hidden');
+  }
+
+  function selectModalTextarea() {
+    const ta = document.getElementById('share-modal-text');
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, 99999); } catch (e) {}
+  }
+
+  function showModalFeedback(msg) {
+    const fb = document.getElementById('share-modal-feedback');
+    fb.textContent = msg;
+    fb.classList.remove('hidden');
+  }
+
+  function copyModalText() {
+    const text = currentModalText;
+    const fallbackCopy = () => {
+      const ta = document.getElementById('share-modal-text');
+      ta.removeAttribute('readonly');
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, 99999); } catch (e) {}
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.setAttribute('readonly', 'readonly');
+      if (ok) {
+        showModalFeedback('✅ コピーしました！LINEやアプリに貼り付けてください');
+      } else {
+        showModalFeedback('⚠️ 上の枠を長押しして「コピー」してください');
+      }
     };
-    try {
-      const code = await encodePayload(payload);
-      const url = buildShareUrl(code);
-      const text = `🀄丸山リーグ ${date} の合算データ\n` +
-        (url ? `↓リンクを開くと自動で反映されます\n${url}`
-             : `↓アプリの「受け取る」欄に貼り付けて読み込み\n${code}`);
-      await sendToLine(text);
-    } catch (e) {
-      showShareFeedback('⚠️ 共有データの作成に失敗しました', true);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showModalFeedback('✅ コピーしました！LINEやアプリに貼り付けてください'))
+        .catch(() => fallbackCopy());
+    } else {
+      fallbackCopy();
     }
   }
 
-  // ---- 全データをLINE共有（リンクで引き継ぎ。長すぎる場合のみファイル） ----
-  const SHARE_TEXT_MAX = 8000; // LINE 1通の上限(約1万文字)に余裕を持たせる
-  async function shareFullBackupToLine() {
-    try {
-      const code = await encodePayload({ type: 'MARUYAMA_FULL_BACKUP', today: historyRecords, sessions: leagueSessions });
-      const url = buildShareUrl(code);
-      const text = `🀄丸山リーグ 全データ引き継ぎ（${getTodayDateString()}）\n` +
-        (url ? `↓リンクを開くと、この端末のデータが全て置き換わります\n${url}`
-             : `↓アプリの「受け取る」欄に貼り付けて読み込み\n${code}`);
-      if (text.length <= SHARE_TEXT_MAX) {
-        await sendToLine(text);
-        return;
-      }
-      // データが多くて1通に収まらない場合のみファイルで送る
-      const fname = `maruyama_league_backup_${getTodayDateString()}.txt`;
-      const file = new File([code], fname, { type: 'text/plain' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: '丸山リーグ バックアップ' });
-          showShareFeedback('データが大きいためファイルで共有しました。受け取る側は「📎 ファイル」から読み込みます', false);
-          return;
-        } catch (e) { if (e && e.name === 'AbortError') return; }
-      }
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(file);
-      a.download = fname;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-      showShareFeedback('データが大きいためファイルを保存しました。LINEに添付して送ってください', false);
-    } catch (e) {
-      showShareFeedback('⚠️ 共有データの作成に失敗しました', true);
+  function nativeShareModalText() {
+    if (!navigator.share) return;
+    navigator.share({ text: currentModalText }).catch(() => {});
+  }
+
+  // --- 各共有ボタンのハンドラ ---
+  function openShareTodayResult() {
+    if (historyRecords.length === 0) {
+      showFeedback('⚠️ 本日の履歴がまだありません', true);
+      return;
+    }
+    const statsMap = getTodayAggregatedStats();
+    const active = Object.values(statsMap).filter(s => s.games > 0).sort((a, b) => b.totalPt - a.totalPt);
+    const text = `🀄【丸山リーグ 本日の成績】(全${historyRecords.length}戦)\n` +
+      active.map((s, i) => {
+        const yk = s.yakuman > 0 ? ` [🀄役満×${s.yakuman}]` : '';
+        return `${i + 1}位 ${s.name}: ${formatPoint(s.totalPt)}pt (${s.games}戦)${yk}`;
+      }).join('\n');
+
+    openShareModal(
+      '💬 本日の成績をLINE送信',
+      '「LINEアプリを開いて送る」を押すと、ホーム画面アプリから直接LINEへ送信できます。',
+      text
+    );
+  }
+
+  function openShareTodayMergeCode() {
+    if (historyRecords.length === 0) {
+      showFeedback('⚠️ 本日の履歴が0件のため合算コードを作成できません。', true);
+      showSyncFeedback('⚠️ 本日の履歴が0件のため合算コードを作成できません。', true);
+      return;
+    }
+    const code = buildTodayMergeCode();
+    const todayLabel = getTodayDateString().slice(5).replace('-', '/');
+    const msg = `🀄丸山リーグ 本日分データ(${todayLabel}・${historyRecords.length}半荘)\n${code}`;
+    openShareModal(
+      '📤 本日分の合算コードを送信',
+      'LINEグループへ送信してください。受け取った人はこのメッセージを長押しコピーして、アプリの「② 全体累計・共有」に貼り付けるだけで合算されます。',
+      msg
+    );
+  }
+
+  function openShareLeagueRanking() {
+    if (leagueSessions.length === 0) {
+      showSyncFeedback('⚠️ 全体累計データがまだありません', true);
+      return;
+    }
+    const sorted = getLeagueTotalStats().filter(s => s.games > 0 || s.totalPt !== 0 || s.yakuman > 0);
+    const text = `👑【丸山リーグ 全体累計ランキング】(${leagueSessions.length}日分集計)\n` +
+      sorted.map((s, i) => {
+        const ban = getBanBadgeInfo(s.totalPt, true).text;
+        const yk = s.yakuman > 0 ? ` 🀄役満:${s.yakuman}回` : '';
+        return `${i + 1}位 ${s.name}${ban}: ${formatPoint(s.totalPt)}pt (${s.games}戦)${yk}`;
+      }).join('\n');
+
+    openShareModal(
+      '🏆 全体累計ランキングをLINE送信',
+      '「LINEアプリを開いて送る」または「コピーする」でグループへ共有できます。',
+      text
+    );
+  }
+
+  function openShareFullSyncCode() {
+    if (leagueSessions.length === 0) {
+      showSyncFeedback('⚠️ 共有する全体累計データがまだありません。', true);
+      return;
+    }
+    const code = buildFullSyncCode();
+    const msg = `👑丸山リーグ 全体累計同期データ(${leagueSessions.length}日分)\n${code}`;
+    openShareModal(
+      '🔄 全体累計データを仲間へ送信',
+      '他の人のスマホアプリと全体累計を揃えるためのデータです。LINEで送り、受け取った人はメッセージをコピーしてアプリの「② 全体累計・共有」で取り込んでください。',
+      msg
+    );
+  }
+
+  // --- クリップボード自動貼付 ---
+  function pasteFromClipboard() {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText()
+        .then(text => {
+          if (!text || !text.trim()) {
+            showSyncFeedback('⚠️ クリップボードが空です。先にLINEでメッセージをコピーしてください。', true);
+            return;
+          }
+          document.getElementById('merge-code-input').value = text.trim();
+          showSyncFeedback('✅ 貼り付けました！下の「追加・合算」または「上書き同期」を押してください', false);
+        })
+        .catch(() => {
+          const ta = document.getElementById('merge-code-input');
+          ta.focus();
+          showSyncFeedback('ℹ️ 入力欄を長押しして「ペースト」を選んでください', false);
+        });
+    } else {
+      const ta = document.getElementById('merge-code-input');
+      ta.focus();
+      showSyncFeedback('ℹ️ 入力欄を長押しして「ペースト」を選んでください', false);
     }
   }
 
-  function importFromFile(inputEl) {
-    const f = inputEl.files && inputEl.files[0];
-    if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      document.getElementById('merge-code-input').value = String(reader.result || '').trim();
-      importMergeOrBackupCode();
-    };
-    reader.readAsText(f);
-    inputEl.value = '';
-  }
+  // --- コードの解析（LINEメッセージに混ざっていても自動抽出） ---
+  function parseSharedPayload(rawText) {
+    const text = (rawText || '').trim();
+    if (!text) return null;
 
-  // ---- 受け取ったデータの反映 ----
-  function sanitizeMembers(members) {
-    const out = {};
-    Object.keys(members || {}).forEach(name => {
-      const m = members[name] || {};
-      out[String(name).slice(0, 20)] = {
-        pt: roundToOneDecimal(parseFloat(m.pt) || 0),
-        games: parseInt(m.games, 10) || 0,
-        yakuman: parseInt(m.yakuman, 10) || 0
-      };
-    });
-    return out;
-  }
-
-  // 戻り値: 'ok' | 'cancel' | 'invalid'
-  function applyPayload(decoded, opts) {
-    opts = opts || {};
-    if (decoded && decoded.type === 'MARUYAMA_DAILY_MERGE' && decoded.members) {
-      const dup = decoded.sid && leagueSessions.some(s => s.sid === decoded.sid);
-      if (dup) {
-        if (!confirm('このデータは既に読み込み済みです。もう一度追加しますか？')) return 'cancel';
-      } else if (opts.fromLink) {
-        if (!confirm(`${decoded.date || ''} の合算データを全体累計に追加しますか？`)) return 'cancel';
+    // 1. M1|...（1日分短縮合算コード）をテキスト内から自動抽出
+    const m1Match = text.match(/M1\|[^\s]+/);
+    if (m1Match) {
+      const segs = m1Match[0].split('|');
+      if (segs.length >= 4) {
+        const yymmdd = segs[1];
+        const totalHanchan = parseInt(segs[2], 10) || 0;
+        const dateFormatted = /^\d{6}$/.test(yymmdd)
+          ? `20${yymmdd.slice(0,2)}-${yymmdd.slice(2,4)}-${yymmdd.slice(4,6)}`
+          : getTodayDateString();
+        const members = decodeMembersShort(segs[3]);
+        if (Object.keys(members).length > 0) {
+          return {
+            kind: 'single',
+            sessions: [{
+              id: Date.now(),
+              date: dateFormatted,
+              memo: `他端末からの合算(${totalHanchan}半荘)`,
+              members: members
+            }]
+          };
+        }
       }
-      const sess = {
-        id: Date.now(),
-        date: decoded.date || getTodayDateString(),
-        memo: decoded.memo || '他端末合算分',
-        members: sanitizeMembers(decoded.members)
-      };
-      if (decoded.sid) sess.sid = decoded.sid;
-      leagueSessions.unshift(sess);
-      persistAll();
-      renderLeagueSection();
-      return 'ok';
     }
-    if (decoded && decoded.type === 'MARUYAMA_FULL_BACKUP') {
-      if (!confirm('この端末の現在のデータを、受け取ったデータで【上書き】して復元します。よろしいですか？')) return 'cancel';
-      if (Array.isArray(decoded.today)) historyRecords = decoded.today;
-      if (Array.isArray(decoded.sessions)) leagueSessions = decoded.sessions;
+
+    // 2. M2|...（全体データ短縮同期コード）をテキスト内から自動抽出
+    const m2Match = text.match(/M2\|[^\s]+/);
+    if (m2Match) {
+      const body = m2Match[0].slice(3);
+      if (body) {
+        const sessions = [];
+        body.split(';').forEach((chunk, i) => {
+          if (!chunk) return;
+          const parts = chunk.split('~');
+          if (parts.length < 3) return;
+          const yymmdd = parts[0];
+          const dateFormatted = /^\d{6}$/.test(yymmdd)
+            ? `20${yymmdd.slice(0,2)}-${yymmdd.slice(2,4)}-${yymmdd.slice(4,6)}`
+            : getTodayDateString();
+          let memo = '同期データ';
+          try { memo = parts[1] ? decodeURIComponent(parts[1]) : '同期データ'; } catch (e) {}
+          const members = decodeMembersShort(parts[2]);
+          if (Object.keys(members).length > 0) {
+            sessions.push({
+              id: Date.now() + i,
+              date: dateFormatted,
+              memo: memo,
+              members: members
+            });
+          }
+        });
+        if (sessions.length > 0) {
+          return { kind: 'full', sessions: sessions };
+        }
+      }
+    }
+
+    // 3. 従来のBase64形式（互換対応）
+    const b64Match = text.match(/[A-Za-z0-9+/=]{24,}/);
+    if (b64Match) {
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(b64Match[0]))));
+        if (decoded && decoded.type === 'MARUYAMA_DAILY_MERGE' && decoded.members) {
+          return {
+            kind: 'single',
+            sessions: [{
+              id: Date.now(),
+              date: decoded.date || getTodayDateString(),
+              memo: decoded.memo || '他端末合算分',
+              members: decoded.members
+            }]
+          };
+        }
+        if (decoded && decoded.type === 'MARUYAMA_FULL_BACKUP') {
+          return {
+            kind: 'full',
+            today: Array.isArray(decoded.today) ? decoded.today : null,
+            sessions: Array.isArray(decoded.sessions) ? decoded.sessions : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    return null;
+  }
+
+  function applyParsedPayload(parsed, mode) {
+    if (!parsed) return { ok: false, msg: '⚠️ 有効な共有コード（M1|... または M2|...）が見つかりませんでした。' };
+
+    if (mode === 'replace' && parsed.kind === 'full') {
+      leagueSessions = parsed.sessions;
+      if (parsed.today) historyRecords = parsed.today;
       persistAll();
       renderHistorySection();
       renderLeagueSection();
-      return 'ok';
-    }
-    return 'invalid';
-  }
-
-  async function importMergeOrBackupCode(opts) {
-    opts = opts || {};
-    const inputEl = document.getElementById('merge-code-input');
-    let raw = inputEl.value.trim();
-    if (!raw) {
-      showShareFeedback('⚠️ コードまたはリンクを入力欄に貼り付けてください。', true);
-      return;
+      return { ok: true, msg: `✅ 全体累計を丸ごと同期しました！（${leagueSessions.length}日分）` };
     }
 
-    // 1. 共有コード（リンク内 #mz=MZ2.… も可）／旧暗号化コード MZ1.
-    const enc = raw.match(/MZ[12]\.[A-Za-z0-9_-]+/);
-    if (enc) {
-      let decoded;
-      try {
-        if (enc[0].startsWith('MZ1.')) {
-          const pw = (prompt('このデータは旧形式の暗号化データです。パスワードを入力してください') || '').trim();
-          if (!pw) return;
-          decoded = await decryptPayload(enc[0], pw);
-        } else {
-          decoded = await decodePayload(enc[0]);
-        }
-      } catch (e) {
-        showShareFeedback(codeErrorMessage(e), true);
-        return;
-      }
-      const r = applyPayload(decoded, opts);
-      if (r === 'ok') {
-        inputEl.value = '';
-        showShareFeedback(decoded.type === 'MARUYAMA_FULL_BACKUP' ? '✅ 全データを復元しました！' : '✅ 合算データを全体累計に追加しました！', false);
-      } else if (r === 'cancel') {
-        showShareFeedback('読み込みをキャンセルしました', false);
+    // 追加・合算モード（重複データ自動スキップ）
+    const existingSigs = new Set(leagueSessions.map(sessionSignature));
+    let addedCount = 0;
+    let skippedCount = 0;
+
+    // 古い順に追加してunshiftすると順序が保たれる
+    const toAdd = [...parsed.sessions].reverse();
+    toAdd.forEach((sess, idx) => {
+      const sig = sessionSignature(sess);
+      if (existingSigs.has(sig)) {
+        skippedCount++;
       } else {
-        showShareFeedback('⚠️ データの形式が正しくありません。', true);
+        existingSigs.add(sig);
+        leagueSessions.unshift({ ...sess, id: Date.now() + idx });
+        addedCount++;
       }
+    });
+
+    persistAll();
+    renderLeagueSection();
+
+    if (addedCount === 0 && skippedCount > 0) {
+      return { ok: true, msg: `ℹ️ このデータはすでに登録済みでした（重複${skippedCount}件をスキップ）` };
+    }
+    const skipNote = skippedCount > 0 ? `（重複${skippedCount}件は自動スキップ）` : '';
+    return { ok: true, msg: `✅ ${addedCount}日分のデータを全体累計に追加しました！${skipNote}` };
+  }
+
+  function importCode(mode) {
+    const raw = document.getElementById('merge-code-input').value.trim();
+    if (!raw) {
+      showSyncFeedback('⚠️ LINEで受け取ったメッセージを貼り付けてください。', true);
       return;
     }
-
-    // 2. 旧形式の短縮合算コード（M1|YYMMDD|半荘数|...）
-    if (raw.startsWith('M1|')) {
-      try {
-        const segs = raw.split('|');
-        if (segs.length < 4) throw new Error('invalid');
-        const yymmdd = segs[1];
-        const totalHanchan = parseInt(segs[2], 10) || 0;
-        let dateFormatted = getTodayDateString();
-        if (/^\d{6}$/.test(yymmdd)) {
-          dateFormatted = `20${yymmdd.slice(0,2)}-${yymmdd.slice(2,4)}-${yymmdd.slice(4,6)}`;
-        }
-        const members = {};
-        segs[3].split(',').forEach(entry => {
-          if (!entry) return;
-          const cols = entry.split(':');
-          if (cols.length < 3) return;
-          const idx = parseInt(cols[0], 10);
-          const name = (!isNaN(idx) && PLAYERS[idx]) ? PLAYERS[idx] : cols[0];
-          members[name] = {
-            pt: roundToOneDecimal(parseFloat(cols[1]) || 0),
-            games: parseInt(cols[2], 10) || 0,
-            yakuman: cols[3] ? (parseInt(cols[3], 10) || 0) : 0
-          };
-        });
-        if (Object.keys(members).length === 0) throw new Error('empty');
-        leagueSessions.unshift({ id: Date.now(), date: dateFormatted, memo: `他端末からの合算 (${totalHanchan}半荘)`, members: members });
-        persistAll();
-        inputEl.value = '';
-        renderLeagueSection();
-        showShareFeedback('✅ 旧形式の短縮コードを読み込み、全体累計へ追加しました！', false);
-      } catch (e) {
-        showShareFeedback('⚠️ 短縮コードの形式が正しくありません。', true);
-      }
+    const parsed = parseSharedPayload(raw);
+    if (!parsed) {
+      showSyncFeedback('⚠️ コードを読み取れませんでした。LINEのメッセージ全体をコピーして貼り付けてください。', true);
       return;
     }
+    if (mode === 'replace' && parsed.kind === 'single') {
+      // 1日分コード(M1)に対して上書き同期を押しても安全に追加処理にする
+      mode = 'merge';
+    }
+    const res = applyParsedPayload(parsed, mode);
+    if (res.ok) {
+      document.getElementById('merge-code-input').value = '';
+    }
+    showSyncFeedback(res.msg, !res.ok);
+  }
 
-    // 3. 旧形式のBase64引継コード（互換）
+  // --- URLパラメータ（?sync=... / #sync=...）の自動検出 ---
+  function checkUrlSharedData() {
     try {
-      const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
-      const r = applyPayload(decoded, opts);
-      if (r === 'ok') { inputEl.value = ''; showShareFeedback('✅ 旧形式のコードを読み込みました！', false); }
-      else if (r === 'cancel') showShareFeedback('読み込みをキャンセルしました', false);
-      else showShareFeedback('⚠️ コードの形式が正しくありません。', true);
-    } catch (e) {
-      showShareFeedback('⚠️ コードの読み込みに失敗しました。', true);
-    }
+      const params = new URLSearchParams(window.location.search);
+      let code = params.get('sync') || params.get('code') || '';
+      if (!code && window.location.hash && window.location.hash.includes('sync=')) {
+        code = decodeURIComponent(window.location.hash.split('sync=')[1]);
+      }
+      if (!code) return;
+      const parsed = parseSharedPayload(code);
+      if (!parsed) return;
+      pendingUrlCode = code;
+      const desc = parsed.kind === 'full'
+        ? `全体累計データ（${parsed.sessions.length}日分）が含まれています。ホーム画面に追加したアプリへ入れる場合は「ホーム画面アプリ用にコピー」を押してアプリ内に貼り付けてください。`
+        : `1日分の合算データが含まれています。ホーム画面のアプリへ入れる場合は「ホーム画面アプリ用にコピー」を押してください。`;
+      document.getElementById('url-import-desc').textContent = desc;
+      document.getElementById('url-import-banner').classList.remove('hidden');
+    } catch (e) {}
   }
 
-  // ---- LINEのリンク（#mz=...）から開いた場合の自動読み込み ----
-  async function handleIncomingLink() {
-    const m = location.hash.match(/^#mz=(MZ[12]\.[A-Za-z0-9_-]+)/);
-    if (!m) return;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  function applyPendingUrlImport() {
+    if (!pendingUrlCode) return;
+    const parsed = parseSharedPayload(pendingUrlCode);
+    const res = applyParsedPayload(parsed, 'merge');
+    dismissPendingUrlImport();
     switchMainPage('league');
-    document.getElementById('merge-code-input').value = m[1];
-    await importMergeOrBackupCode({ fromLink: true });
-  }
-  window.addEventListener('hashchange', handleIncomingLink);
-
-  function shareToLine(mode) {
-    let text = '';
-    if (mode === 'today') {
-      if (historyRecords.length === 0) {
-        showFeedback('⚠️ 本日の履歴がまだありません', true);
-        return;
-      }
-      const statsMap = getTodayAggregatedStats();
-      const active = Object.values(statsMap).filter(s => s.games > 0).sort((a, b) => b.totalPt - a.totalPt);
-      text = `🀄【丸山リーグ 本日の成績】(全${historyRecords.length}戦)\n` +
-        active.map((s, i) => {
-          const yk = s.yakuman > 0 ? ` [🀄役満×${s.yakuman}]` : '';
-          return `${i + 1}位 ${s.name}: ${formatPoint(s.totalPt)}pt (${s.games}戦)${yk}`;
-        }).join('\n');
-    } else {
-      if (leagueSessions.length === 0) {
-        showDailyFeedback('⚠️ 全体累計データがまだありません', true);
-        return;
-      }
-      const sorted = getLeagueTotalStats().filter(s => s.games > 0 || s.totalPt !== 0 || s.yakuman > 0);
-      text = `👑【丸山リーグ 全体累計ランキング】(${leagueSessions.length}日分集計)\n` +
-        sorted.map((s, i) => {
-          const ban = s.totalPt <= -200 ? ' 🚫【出禁】' : '';
-          const yk = s.yakuman > 0 ? ` 🀄役満:${s.yakuman}回` : '';
-          return `${i + 1}位 ${s.name}${ban}: ${formatPoint(s.totalPt)}pt (${s.games}戦)${yk}`;
-        }).join('\n');
-    }
-
-    if (navigator.share) {
-      navigator.share({ text: text }).catch(() => copyTextWithMessage(text, '📋 LINE共有テキストをコピーしました！'));
-    } else {
-      copyTextWithMessage(text, '📋 LINE共有テキストをコピーしました！トークに貼り付けてください');
-    }
+    showSyncFeedback(res.msg, !res.ok);
   }
 
-  function copyTextWithMessage(text, msg) {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => {
-        showFeedback(msg, false);
-        showDailyFeedback(msg, false);
-      });
-    } else {
-      const inp = document.getElementById('merge-code-input');
-      if (inp) {
-        inp.value = text;
-        inp.select();
-        document.execCommand('copy');
-      }
-      showFeedback(msg, false);
-      showDailyFeedback(msg, false);
-    }
+  function copyPendingUrlImportCode() {
+    if (!pendingUrlCode) return;
+    openShareModal(
+      '📋 ホーム画面アプリ用にコピー',
+      '「コピーする」を押してから、ホーム画面の「丸」アイコンのアプリを開き、「② 全体累計・共有」の入力欄に貼り付けてください。',
+      pendingUrlCode
+    );
+  }
+
+  function dismissPendingUrlImport() {
+    pendingUrlCode = null;
+    document.getElementById('url-import-banner').classList.add('hidden');
+    try {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+    } catch (e) {}
   }
 
   function persistAll() {
@@ -1984,7 +2198,7 @@
     setGameMode(4);
     renderHistorySection();
     renderLeagueSection();
-    handleIncomingLink();
+    checkUrlSharedData();
   })();
 </script>
 </body>
